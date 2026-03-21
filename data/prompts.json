@@ -1,0 +1,17 @@
+[
+  {
+    "id": "paper-001",
+    "title": "Transformer論文の要約",
+    "prompt": "Transformer 論文のポイントを3つに絞って日本語で説明してください。"
+  },
+  {
+    "id": "paper-002",
+    "title": "LLMの活用例",
+    "prompt": "研究室でLLMを活用できる業務を3つ挙げ、それぞれの注意点を1文で添えてください。"
+  },
+  {
+    "id": "paper-003",
+    "title": "バッチ処理の説明",
+    "prompt": "OpenAI Batch API が通常の同期APIとどう違うかを、初学者向けに2文で説明してください。"
+  }
+]
