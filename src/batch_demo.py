@@ -54,10 +54,10 @@ def prepare_batch_input() -> None:
 
     for index, item in enumerate(prompts, start=1):
         custom_id = item.get("id") or f"request-{index}"
-        title = item.get("title") or custom_id
-        prompt = item.get("prompt") or item.get("input")
-        if not prompt:
-            raise RuntimeError(f"prompts.json の {custom_id} に prompt がありません。")
+        premise = item.get("premise") or ""
+        hypothesis = item.get("hypothesis") or ""
+        if not premise or not hypothesis:
+            raise RuntimeError(f"prompts.json の {custom_id} に premise または hypothesis がありません。")
 
         # 1 行が 1 リクエストになるように、Responses API 形式の JSON を組み立てる。
         request_line = {
@@ -67,7 +67,7 @@ def prepare_batch_input() -> None:
             "body": {
                 "model": MODEL,
                 "instructions": SYSTEM_PROMPT,
-                "input": f"タイトル: {title}\n依頼: {prompt}",
+                "input": f"状況: {premise}\n仮説: {hypothesis}\n与えられた状況から仮説が常に成り立つか考えてください．選択肢は以下の3つです．\n1. 常に成り立つ\n2. 成り立つ場合も成り立たない場合もある\n3. 常に成り立たない\n",
                 "max_output_tokens": MAX_OUTPUT_TOKENS,
             },
         }
