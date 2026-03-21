@@ -99,12 +99,6 @@ style: |
 
 # OpenAI Batch API 入門
 
-研究・業務でまとめて推論したいときの実践ガイド
-
-- 目的: 「ループ処理」と「バッチ処理」の違いを理解する
-- ゴール: 実際に `.jsonl` を作って Batch を投げられるようになる
-- 実演: Python で `prepare -> submit -> show -> download`
-
 ---
 
 ## 今日の流れ
@@ -121,7 +115,7 @@ style: |
 ## 研究における大量処理
 
 - 例: 常識推論の評価用に 1000 問の QA データを用意した
-- やりたいこと: 同じ形式の質問を LLM にまとめて解かせたい
+  - どうやって1000件の質問をLLMに解かせるか？
 
 <div class="image-text">
   <div class="image-pane">
