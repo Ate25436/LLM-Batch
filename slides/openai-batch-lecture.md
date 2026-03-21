@@ -57,6 +57,44 @@ style: |
     font-size: 0.72em;
     color: #355166;
   }
+  .image-text {
+    display: flex;
+    gap: 24px;
+    margin-top: 12px;
+    align-items: stretch;
+  }
+  .image-pane {
+    flex: 1.15;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(15, 61, 87, 0.14);
+    border-radius: 18px;
+    padding: 18px;
+    box-sizing: border-box;
+  }
+  .image-pane img {
+    width: 100%;
+    height: 360px;
+    object-fit: contain;
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+  }
+  .text-pane {
+    flex: 0.85;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(15, 61, 87, 0.14);
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-sizing: border-box;
+  }
+  .text-pane h3 {
+    margin: 0 0 12px;
+    font-size: 0.98em;
+  }
+  .text-pane li {
+    font-size: 0.82em;
+    line-height: 1.5;
+  }
 ---
 
 # OpenAI Batch API 入門
@@ -82,34 +120,36 @@ style: |
 
 ## 研究における大量処理
 
-例えば...
+- 例: 常識推論の評価用に 1000 問の QA データを用意した
+- やりたいこと: 同じ形式の質問を LLM にまとめて解かせたい
 
-- LLMの性能を調べるために〇〇をテーマにしたQAタスクを1000件用意した！
-  - どうやって1000件の質問をLLMにするか
-
-<div class="figure-row">
-<div class="figure-card">
-    <h3>ループ処理</h3>
+<div class="image-text">
+  <div class="image-pane">
     <img src="./figs/openai-batch-lecture/loop.png" alt="ループ処理の図" />
-    <div class="mini">1件ずつ送って、そのたびに結果を回収する</div>
+  </div>
+  <div class="text-pane">
+    <h3>欠点</h3>
+    <ul>
+      <li>レート制限（ユーザーがAPIを使いすぎないようにするための制限）に引っかかる</li>
+      <li>処理の間，プログラムを動かし続けなくてはいけない</li>
+    </ul>
   </div>
 </div>
-
-欠点：
-
-- レート制限（一定期間にユーザーが送れるリクエスト数の制限）に引っかかっちゃう
-- ループが終わるまでプログラムを動かし続けなくちゃいけない
 
 ---
 
 ## バッチ処理
 
-<div class="figure-row">
-  
-  <div class="figure-card">
-    <h3>Batch 処理</h3>
-    <img src="./figs/openai-batch-lecture/batch.png" alt="Batch処理の図" />
-    <div class="mini">複数件をまとめて送って、あとでまとめて回収する</div>
+<div class="image-text">
+  <div class="image-pane">
+    <img src="./figs/openai-batch-lecture/batch.png" alt="バッチ処理の図" />
+  </div>
+  <div class="text-pane">
+    <h3>欠点の解消</h3>
+    <ul>
+      <li>レート制限に（基本的に）引っかからない</li>
+      <li>まとめて実行できる</li>
+    </ul>
   </div>
 </div>
 
@@ -190,8 +230,8 @@ for index, item in enumerate(prompts, start=1):
 
 ポイント:
 
-- `input` にLLMに処理させたいプロンプトを入れる
-- オプションもJSON形式にする (max_output_tokenなど)
+- `input` に LLM へ渡したい問題文を入れる
+- オプションは JSON 形式で渡す
 
 ---
 
@@ -214,8 +254,8 @@ batch_id = batch.id
 
 ポイント:
 
-- 入力ファイルを OpenAI に送ってからバッチを発行する
-- `batch_id` は後で結果を取得するときなどに使うので必ず取得しておく
+- 入力ファイルを OpenAI にアップロードしてから batch を起動する
+- `batch_id` は後で結果確認に使うので保存しておく
 
 ---
 
@@ -232,9 +272,9 @@ print(batch.error_file_id)
 
 ポイント:
 
-- `status` でバッチの状況（実行中・完了・失敗）がわかる
-- `request_counts` でバッチの総数・完了した数・失敗した数がわかる
-- `output_file_id` で結果のファイルが，`error_file_id` で失敗したときのファイルが受け取れる
+- `status` で現在の状態（実行中，完了，失敗）を見る
+- `request_counts` で完了件数や失敗件数を見る
+- `output_file_id` と `error_file_id` で結果ファイルを取得する
 
 ---
 
@@ -248,9 +288,9 @@ print(text)
 
 重要:
 
-- 成功行は `output_file_id`
-- 失敗行は `error_file_id`
-- **結果の順番は入力順ではない** ので `custom_id` で突き合わせる
+- 成功結果は `output_file_id`
+- 失敗結果は `error_file_id`
+- 結果順は保証されないので `custom_id` で突き合わせる
 
 ---
 
