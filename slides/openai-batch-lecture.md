@@ -72,31 +72,40 @@ style: |
 ## 今日の流れ
 
 1. バッチ処理とは
-2. バッチ処理とループ処理の比較
-3. 実行の流れ
+   1. 大量のリクエストを処理させたい
+   2. バッチ処理とループ処理の比較
+2. 実行の流れ
    1. 入力ファイル `.jsonl` の作り方
    2. API 実行デモ
 
 ---
 
-## Batch API とは
+## 研究における大量処理
 
-- 複数リクエストを **非同期** でまとめて処理する API
-- **あとで結果を回収できればよいが大量に行いたい処理** に向く
-- 例:
-  - 800件のQAタスクをLLMに解かせる
-  - 1000文の構文解析をLLMにやらせる
+例えば...
 
----
-
-## バッチ処理とループ処理
+- LLMの性能を調べるために〇〇をテーマにしたQAタスクを1000件用意した！
+  - どうやって1000件の質問をLLMにするか
 
 <div class="figure-row">
-  <div class="figure-card">
+<div class="figure-card">
     <h3>ループ処理</h3>
     <img src="./figs/openai-batch-lecture/loop.png" alt="ループ処理の図" />
     <div class="mini">1件ずつ送って、そのたびに結果を回収する</div>
   </div>
+</div>
+
+欠点：
+
+- レート制限（一定期間にユーザーが送れるリクエスト数の制限）に引っかかっちゃう
+- ループが終わるまでプログラムを動かし続けなくちゃいけない
+
+---
+
+## バッチ処理
+
+<div class="figure-row">
+  
   <div class="figure-card">
     <h3>Batch 処理</h3>
     <img src="./figs/openai-batch-lecture/batch.png" alt="Batch処理の図" />
